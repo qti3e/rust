@@ -22,12 +22,12 @@ use crate::pretty_clif::CommentWriter;
 use crate::{codegen_f16_f128, enable_verifier};
 
 pub(crate) struct CodegenedFunction {
-    symbol_name: String,
-    func_id: FuncId,
-    func: Function,
-    clif_comments: CommentWriter,
-    func_debug_cx: Option<FunctionDebugContext>,
-    inline_asm: String,
+    pub(crate) symbol_name: String,
+    pub(crate) func_id: FuncId,
+    pub(crate) func: Function,
+    pub(crate) clif_comments: CommentWriter,
+    pub(crate) func_debug_cx: Option<FunctionDebugContext>,
+    pub(crate) inline_asm: String,
 }
 
 pub(crate) fn codegen_fn<'tcx>(

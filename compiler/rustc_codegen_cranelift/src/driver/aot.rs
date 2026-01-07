@@ -37,13 +37,13 @@ fn disable_incr_cache() -> bool {
     env::var("CG_CLIF_DISABLE_INCR_CACHE").as_deref() == Ok("1")
 }
 
-struct ModuleCodegenResult {
-    module_regular: CompiledModule,
-    module_global_asm: Option<CompiledModule>,
-    existing_work_product: Option<(WorkProductId, WorkProduct)>,
+pub(crate) struct ModuleCodegenResult {
+    pub(crate) module_regular: CompiledModule,
+    pub(crate) module_global_asm: Option<CompiledModule>,
+    pub(crate) existing_work_product: Option<(WorkProductId, WorkProduct)>,
 }
 
-enum OngoingModuleCodegen {
+pub(crate) enum OngoingModuleCodegen {
     Sync(Result<ModuleCodegenResult, String>),
     Async(JoinHandle<Result<ModuleCodegenResult, String>>),
 }
@@ -55,10 +55,10 @@ impl<HCX> HashStable<HCX> for OngoingModuleCodegen {
 }
 
 pub(crate) struct OngoingCodegen {
-    modules: Vec<OngoingModuleCodegen>,
-    allocator_module: Option<CompiledModule>,
-    crate_info: CrateInfo,
-    concurrency_limiter: ConcurrencyLimiter,
+    pub(crate) modules: Vec<OngoingModuleCodegen>,
+    pub(crate) allocator_module: Option<CompiledModule>,
+    pub(crate) crate_info: CrateInfo,
+    pub(crate) concurrency_limiter: ConcurrencyLimiter,
 }
 
 impl OngoingCodegen {

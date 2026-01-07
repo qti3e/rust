@@ -9,6 +9,7 @@ crate-type = ["dylib"]
 [dependencies]
 # These have to be in sync with each other
 cranelift-codegen = { version = "0.127.0", default-features = false, features = ["std", "timing", "unwind", "all-native-arch"] }
+cranelift-control = { version = "0.127.0" }
 cranelift-frontend = { version = "0.127.0" }
 cranelift-module = { version = "0.127.0" }
 cranelift-native = { version = "0.127.0" }
@@ -32,12 +33,13 @@ smallvec = "1.8.1"
 #cranelift-object = { git = "https://github.com/bytecodealliance/wasmtime.git", branch = "release-40.0.0" }
 
 # Uncomment to use local checkout of cranelift
-#cranelift-codegen = { path = "../wasmtime/cranelift/codegen" }
-#cranelift-frontend = { path = "../wasmtime/cranelift/frontend" }
-#cranelift-module = { path = "../wasmtime/cranelift/module" }
-#cranelift-native = { path = "../wasmtime/cranelift/native" }
-#cranelift-jit = { path = "../wasmtime/cranelift/jit" }
-#cranelift-object = { path = "../wasmtime/cranelift/object" }
+cranelift-codegen = { path = "../../../wasmtime/cranelift/codegen" }
+cranelift-control = { path = "../../../wasmtime/cranelift/control" }
+cranelift-frontend = { path = "../../../wasmtime/cranelift/frontend" }
+cranelift-module = { path = "../../../wasmtime/cranelift/module" }
+cranelift-native = { path = "../../../wasmtime/cranelift/native" }
+cranelift-jit = { path = "../../../wasmtime/cranelift/jit" }
+cranelift-object = { path = "../../../wasmtime/cranelift/object" }
 
 #gimli = { path = "../" }
 

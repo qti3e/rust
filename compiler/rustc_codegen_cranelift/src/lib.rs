@@ -78,6 +78,7 @@ mod num;
 mod optimize;
 mod pointer;
 mod pretty_clif;
+mod ptx_module;
 mod toolchain;
 mod unsize;
 mod unwind_module;
@@ -207,7 +208,9 @@ impl CodegenBackend for CraneliftCodegenBackend {
     fn codegen_crate(&self, tcx: TyCtxt<'_>) -> Box<dyn Any> {
         info!("codegen crate {}", tcx.crate_name(LOCAL_CRATE));
         let config = self.config.get().unwrap();
-        if config.jit_mode {
+        if tcx.sess.target.arch == Arch::Nvptx64 {
+            driver::ptx::run_ptx(tcx)
+        } else if config.jit_mode {
             #[cfg(feature = "jit")]
             driver::jit::run_jit(tcx, config.jit_args.clone());
 

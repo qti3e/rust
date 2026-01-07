@@ -249,7 +249,7 @@ impl FunctionCx<'_, '_, '_> {
 }
 
 pub(crate) fn should_write_ir(sess: &Session) -> bool {
-    sess.opts.output_types.contains_key(&OutputType::LlvmAssembly)
+    sess.target.arch == crate::Arch::Nvptx64 || sess.opts.output_types.contains_key(&OutputType::LlvmAssembly)
 }
 
 pub(crate) fn write_ir_file(
